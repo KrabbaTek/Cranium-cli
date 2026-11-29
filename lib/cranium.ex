@@ -28,8 +28,8 @@ defmodule Cranium do
   # quits the program unless user types "y" or "Y"
   defp confirm message do
     case IO.gets(message <> " [Y/n] ") |> String.trim |> String.downcase do
-      "y" -> true
-      _ -> System.halt
+      i when i in ["y", ""] -> true
+      _        -> System.halt
     end
   end
 
@@ -142,8 +142,9 @@ end
       "Y" -> case IO.gets("Are you super duper cereal right now?") |> String.trim |> String.downcase do
         "y"    -> :ok
         "yes"  -> :ok
+        ""     -> :ok
         "yeah" -> :ok
-        _ -> System.halt
+        _      -> System.halt
       end
       _ -> System.halt
     end
@@ -220,8 +221,8 @@ end
         end)
 
         confirm "Do you want to proceed?"
-      "y" -> :ok
-      _   -> System.halt
+      i when i in ["y", ""] -> :ok
+      _        -> System.halt
     end
 
     Enum.each(found_packages, fn path ->
@@ -404,7 +405,7 @@ end
 
       if levenshtein(closest, command) <= 2 do
         case IO.gets("Unknown command '#{command}'. Did you mean '#{closest}'? [Y/n] ") |> String.trim |> String.downcase do
-          "y" ->
+          i when i in ["y", ""] ->
             # call the closest command
             dispatch(closest, rest)
           _ ->
