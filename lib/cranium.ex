@@ -326,8 +326,110 @@ end
   end
 
   def print_help_message do
-    "Help placeholder"
-    |> IO.puts
+    """
+    \n\n
+    The Cranium Package Manager
+      designed by Reece Turner
+
+    Overview:
+
+    Cranium is a pretty little opinionated package manager for the KrabbaScript programming language.
+
+    Commands:
+
+    Almost every Cranium command has aliases.
+    Below, I'll list a command, its aliases, and its usage.
+
+    install <package name>
+      aliases:
+        - fetch
+        - retrieve
+        - get
+        - grab
+        - g
+
+
+      This command is used to install a package onto your machine.
+
+    omakase
+      alias: menu
+
+
+      This is used to see the top five suggested — hence the name omakase —
+      packages for today.
+
+    massacre [optionally: timeframe]
+      aliases:
+        - annihilate
+        - wipe
+        - delete
+
+      If you use this without a timeframe — like `cranium massacre` —
+      it will delete all packages you have installed.
+
+      If you pass a timeframe, it will remove all packages from that timeframe.
+
+      The timeframe syntax looks like this:
+
+      older/younger than <x> days
+
+      For example:
+
+        `cranium wipe older than 1944 days`
+
+        `cranium annihilate younger than 96 days`
+
+
+    delete <package>
+      aliases:
+        - execute
+        - slay
+        - eradicate
+        - remove
+
+      This will uninstall a package from your machine.
+
+    tear-apart <package>
+      alias: clone
+
+      This will grab the associated GitHub repository for the package and clone into it.
+      The idea is you inspect the source code of a package before installing it.
+
+    list [optionally: timeframe]
+      aliases:
+        - my-packages
+        - packages
+
+      List all packages you have installed.
+
+      If you pass in a timeframe — using the same syntax in massacre — then it will
+      list packages from that timeframe.
+
+    find
+      aliases:
+        - locate
+        - search
+        - lookup
+
+      Print the information associated with a package in the registry
+
+    Honorable mention:
+
+    fun-fact
+
+      This will print a random nordic fun fact — a fact for a random country in the Nordics.
+
+    Links/Resources:
+
+    The Cranium GitHub Repo can be found here: https://github.com/KrabbaTek/Cranium-cli
+    The README (the main source of documentation) can be found here: https://github.com/KrabbaTek/Cranium-cli/blob/main/README.md
+
+    Feel free to contact me for any questions or suggestions at my email:
+    reeceturner1358@gmail.com
+
+    Cheers!
+
+    """ |> IO.puts
   end
 
 
